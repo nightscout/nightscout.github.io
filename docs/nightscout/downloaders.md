@@ -75,6 +75,14 @@ Monitor your Nightscout glucose levels at night: dark UI, large readings and but
 
 </br>
 
+### [Sugar Sense](https://sugarsense.io)
+
+<img src="/nightscout/img/IconSW.png" width="25px" /><img src="/nightscout/img/IconPhone.png" width="25px" /><img src="/nightscout/img/IconTablet.png" width="25px" />	<img src="/nightscout/img/LockOK.png" width="25px" />
+
+Commercial app, free for monitoring, alerts and following: add Nightscout as the glucose source and type your Nightscout URL.
+
+</br>
+
 ### [Nightwatch](https://github.com/StephenBlackWasAlreadyTaken/NightWatch/releases) (legacy)
 
 <img src="/nightscout/img/IconSW.png" width="25px" /><img src="/nightscout/img/IconPhone.png" width="25px" /><img src="/nightscout/img/IconTablet.png" width="25px" />
@@ -175,6 +183,14 @@ Commercial app: add Nightscout as a data source and type your Nightscout URL.
 <img src="/nightscout/img/IconSW.png" width="25px" /><img src="/nightscout/img/IconTablet.png" width="25px" />	<img src="/nightscout/img/LockOK.png" width="25px" />
 
 <img src="/nightscout/img/Follower08.png" width="150px" />
+
+</br>
+
+### [Sugar Sense](https://sugarsense.io)
+
+<img src="/nightscout/img/IconSW.png" width="25px" /><img src="/nightscout/img/IconPhone.png" width="25px" /><img src="/nightscout/img/IconTablet.png" width="25px" />	<img src="/nightscout/img/LockOK.png" width="25px" />
+
+Commercial app, free for monitoring, alerts and following: add Nightscout as the glucose source and type your Nightscout URL.
 
 </br>
 
