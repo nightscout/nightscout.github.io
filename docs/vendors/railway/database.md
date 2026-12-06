@@ -9,13 +9,6 @@ Consider a hosted Nightscout service! Check for easier solutions [here](/index.m
 
 </br>
 
-```{danger}
-The free plan has been removed Jul 3rd for new users and Aug 1st for existing users.</br>
-Documentation will be updated to reflect the changes when visible.
-```
-
-</br>
-
 ```{card}
 ## Railway Mongo Database
 ![Railway](/vendors/img/Railway.png) ![MongoDB](/vendors/img/MongoDB.png)
@@ -29,6 +22,7 @@ Railway offers a Mongo database.
 
 **Cons**:  
 * You need to carefully monitor your database size and clean it up regularly to remain within the Hobby plan 5$/month limits
+* The Free plan ($5 of usage per month) limits the database volume to 0.5 GB and stops your services when the credit is used up: not recommended
 * Simple Mongo database with no management interface
 ```
 
@@ -36,7 +30,7 @@ Railway offers a Mongo database.
 
 ## Create a Railway account
 
-If you already have a Railway account, make sure you have a developper plan: go to **step g)**.
+If you already have a Railway account, go to **step g)** to select your plan.
 
 </br>
 
@@ -96,16 +90,23 @@ f) You should now see this. You've created your Railway account.
 
 </br>
 
-g) Upgrade your account to a Developer plan. Click on the `Unverified` and select `Remove Resource Limits`.
+g) Select your plan.
+
+```{admonition} Free plan
+:class: warning
+Railway offers a [Free plan](https://railway.com/pricing) with $5 of usage per month, no credit card required.  
+It is **not recommended** for a database: the volume is limited to 0.5 GB and your services stop when the monthly $5 is used up, until the next billing cycle.
+
+If you need a free database, skip the Hobby plan subscription below and continue with [Create your database](#create-your-database).
+```
+
+</br>
+
+To upgrade your account to a Hobby plan (recommended), click on the `Unverified` and select `Remove Resource Limits`.
 
 <img src="/vendors/railway/img/Railway06b2.png" width="300px" />
 
 </br>
-
-```{danger}
-The free plan will be removed Jul 3rd for new users and Aug 1st for existing users.</br>
-Documentation will be updated to reflect the changes when visible.
-```
 
 Enter your credit card information and select `Subscribe to a Hobby Plan`.
 

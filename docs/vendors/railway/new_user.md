@@ -21,8 +21,10 @@ You can easily create a new Railway Nightscout site with a [MongoDB Atlas](/vend
 * Simple to use and troubleshoot
 * You can host several Nightscout sites within a single Hobby account
 * Can use a native Railway MongoDB database ($)  
+* A Free plan ($5 of usage per month, no credit card required) can run a single Nightscout site
 
 **Cons**:
+* With the Free plan your site sleeps when idle and stops when the monthly $5 is used up: not recommended
 * The railway.app domain is blocked for safety by some companies  
 * Railway network model causes issues with some follower app and devices 
 ```
@@ -87,7 +89,7 @@ Your GitHub account needs to have been created months ago.</br></br>
 
 ### Step 2: Create a Railway account
 
-If you already have a Railway account, make sure you have a Hobby plan: go to **step g)**.
+If you already have a Railway account, go to **step g)** to select your plan.
 
 </br>
 
@@ -123,20 +125,32 @@ e) Scroll down and click `I will not deploy any of that`.
 
 </br>
 
-```{warning}
-The free plan has been removed Jul 3rd for new users and Aug 1st for existing users.
-```
-
-</br>
-
 f) You should now see this. You've created your Railway account.  
-If it still shows 200 hours, refresh your browser page.
 
 <img src="/vendors/railway/img/Railway06a.png" width="600px" />
 
 </br>
 
-g) Upgrade your account to a Hobby plan. Click on the `Starter Plan` information and select `Remove Resource Limits`.
+g) Select your plan.
+
+```{admonition} Free plan
+:class: warning
+Railway offers a [Free plan](https://railway.com/pricing) with $5 of usage per month, no credit card required.  
+It is enough for a single Nightscout site but it is **not recommended**:
+
+* Your site sleeps after 5 to 10 minutes without outbound traffic and wakes up on the next request
+* When the monthly $5 is used up, your site stops until the next billing cycle
+* Limited to 1 project, 3 services, 0.5 GB of memory per service and one 0.5 GB volume (Railway database)
+* No custom domain
+
+New accounts start with a 30 days trial ($5 one-time credit). When the trial ends your site is stopped: downgrade to the Free plan and redeploy, or subscribe to a Hobby plan.
+
+If you need a free Nightscout site, skip the Hobby plan subscription below and continue with **Step 3**.
+```
+
+</br>
+
+To upgrade your account to a Hobby plan (recommended), click on the `Starter Plan` information and select `Remove Resource Limits`.
 
 <img src="/vendors/railway/img/Railway06b.png" width="300px" />
 

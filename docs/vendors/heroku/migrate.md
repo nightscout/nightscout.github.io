@@ -1,6 +1,10 @@
+---
+orphan: true
+---
+
 # Migration?
 
-As Heroku and Railway stopped their free plan, if you would like to revive your site, one question remains: "What should I do with my Nightscout, should I migrate, where? What is recommended?"
+If you would like to revive or move your site, one question remains: "What should I do with my Nightscout, should I migrate, where? What is recommended?"
 
 There is no universal solution. So, you'll have to read between the lines and understand what's the best strategy for you, as we have different needs, skills and budgets.
 
@@ -38,7 +42,7 @@ Since they bought mLab, most have a database in MongoDB. This is a weak point of
 
 ***You want an alternative to Heroku? Railway costs the same than the Eco plan.***
 
-We really liked the Railway solution when we found it: it's very simple to migrate from Heroku and the platform is simple to use. Still, we discovered some Nightscout followers are suffering network related issues. The free plan has been removed and the Hobby plan is starting at 5$ per month (which should be enough for a single Nightscout site).
+We really liked the Railway solution when we found it: the platform is simple to use. Still, we discovered some Nightscout followers are suffering network related issues. The Hobby plan is starting at 5$ per month (which should be enough for a single Nightscout site). A Free plan with $5 of monthly usage exists but your site sleeps when idle and stops when the credit is used up.
 
 ## **[Northflank](/vendors/northflank/new_user)**
 
@@ -50,7 +54,7 @@ Northflank is also an option, simple of use and offering a migration utility. An
 
 ***Fly.io offers a Free plan again for personal orgs ($5 of usage per month) but if you don't like typing commands on your computer you'll short be facing a hard stop.***
 
-Fly.io was immediately popular due to the ease of migration from Heroku (the migration wizard has been removed). The Hobby free tier was abandoned to pay-as-you-go, but a Free plan with $5 of monthly usage returned in November 2026. Still, if you want to maintain your site you'll have to use command line instructions in the web terminal. Technically, it is a good solution.
+The Hobby free tier was abandoned to pay-as-you-go, but a Free plan with $5 of monthly usage returned in November 2026 (credit card required). The migration wizard from Heroku and the web terminal have been removed: to deploy and maintain your site you'll have to install `flyctl` on a computer and use command line instructions. Technically, it is a good solution.
 
 ## [**Oracle Cloud**](https://www.dropbox.com/s/5twlqrndofqno0t/0-amber-oracle.pdf)
 

@@ -97,7 +97,7 @@ If you encounter a [Boot Error - Unable to connect to Mongo](/troubleshoot/atlas
 
 Mind you [can't deploy Railway](/vendors/railway/new_user.md#step-1-fork-cgm-remote-monitor) if you just created a new GitHub account.
 
-[Nothing there](/troubleshoot/railway.md#nothing-here) is usually because you forgot to subscribe to a Developer plan.
+[Not found](/troubleshoot/railway.md#not-found) is usually because your trial ended or, with the Free plan, because the monthly $5 of usage is used up: your site will remain stopped until the next billing cycle unless you subscribe to a Hobby plan.
 
 Else go [there](/troubleshoot/railway).
 

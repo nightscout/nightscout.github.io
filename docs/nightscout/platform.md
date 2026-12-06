@@ -65,15 +65,15 @@ Follow [these instructions](/vendors/azure/new_user.md) to build your Nightscout
 ## Railway.app
 ![Railway](/vendors/img/Railway.png)
 ^^^
-You can easily create a new Railway Nightscout site with a MongoDB Atlas or a Railway MongoDB database. The [Hobby plan](https://railway.app/pricing) (5$ per month) allows one Nightscout site and a small database.
+You can easily create a new Railway Nightscout site with a MongoDB Atlas or a Railway MongoDB database. The [Hobby plan](https://railway.com/pricing) (5$ per month) allows one Nightscout site and a small database. A Free plan ($5 of usage per month, no credit card required) is also available, with limitations.
 
 **Pros**:  
-* Easy to deploy or migrate an existing site from Heroku (but not worth it without free tier)
+* Easy to deploy
 * Simple to use and troubleshoot  
 * Can use a reliable native Railway MongoDB database, the cost will add-up within the subscription ($)  
 
 **Cons**:
-* The free tier has been removed, only active developers can have 5$ credit per month
+* With the Free plan your site sleeps when idle, stops when the monthly $5 is used up and the Railway database is limited to 0.5 GB
 * The railway.app domain is blocked for safety by some companies  
 * Railway network model causes issues with some follower app and devices 
 
@@ -105,7 +105,7 @@ Follow [these instructions](/vendors/northflank/new_user.md) to build your Night
 ## Fly.io
 ![Fly.io](/vendors/img/Fly.io.png)
 ^^^
-Fly.io proposed a simple migration wizard from Heroku and you can create your new Nightscout site in Fly.io. Using a computer is mandatory with Fly.io as managing your site will require the use of a command line utility. Not recommended for beginners.
+You can create your new Nightscout site in Fly.io. Using a computer is mandatory with Fly.io as managing your site will require the use of a command line utility. Not recommended for beginners.
 
 **Pros**:  
 * Reliable platform  

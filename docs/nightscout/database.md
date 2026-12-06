@@ -77,7 +77,7 @@ Railway offers a Mongo database.
 * Less overhead than Atlas (more space)  
 
 **Cons**:  
-* Requires a 5$/month hobby plan as billing starting amount
+* A 5$/month Hobby plan is recommended: the Free plan limits the database to 0.5 GB and stops it when the monthly $5 of usage is reached
 * Running a database together with a Railway Nightscout site will increase billing above ~200MiB used
 * Simple Mongo database with no management interface
 +++

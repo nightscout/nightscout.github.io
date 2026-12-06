@@ -98,8 +98,6 @@ If you delete the builder (like in the picture above) you won't be able to deplo
 
 ### Delete your local repository
 
-#### If you deployed with your own computer.
-
 ```{warning}
 Make a backup of the `fly.toml` file present in the `cgm-remote-monitor` folder!
 This is essential to make your site maintainable!
@@ -108,10 +106,6 @@ This is essential to make your site maintainable!
 You can delete the `cgm-remote-monitor` folder on your computer and fork it again. 
 
 Exit the folder before deleting it, in task manager end the `flyctl.exe` task. 
-
-#### If you deployed from the web terminal.
-
-You don't have a local repository.
 
 </br>
 

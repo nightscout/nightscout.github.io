@@ -10,6 +10,8 @@ Your site stopped working unexpectedly.
 
 <img src="/vendors/railway/img/RailwayT12.png" width="300px" />
 
+If you are using the Free plan, your site stops when the monthly $5 of usage is used up, until the next billing cycle. Check your usage in Railway and consider a Hobby plan.
+
 Try in the following order:
 
 - [Restart your app](#restart-your-app)
@@ -134,7 +136,7 @@ If your GitHub repository `cgm-remote-monitor` was changed (updated for example)
 
 ## Cleanup
 
-After several deployment attempts your Railway account might show more than one app. Since there is a 5$ limit to hobby plan before increased billing, depending on how you use it, it is important to make sure you don't have useless apps wasting CPU time and memory.
+After several deployment attempts your Railway account might show more than one app. Since the Hobby plan bills you more above 5$ of usage and the Free plan stops your site when its monthly $5 is used up, it is important to make sure you don't have useless apps wasting CPU time and memory.
 
 Open [Railway](https://railway.app) and click `login`. Login with GitHub.
 

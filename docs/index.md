@@ -260,7 +260,6 @@ vendors/raspberry-pi/raspberry-pi
 ```{toctree}
 :hidden:
 :caption: VENDORS
-vendors/heroku/migrate/
 nightscout/multiadmin/
 vendors/github/update/
 update/redeploy/
