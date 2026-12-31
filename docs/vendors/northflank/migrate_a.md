@@ -4,7 +4,7 @@ orphan: true
 
 ```{warning}
 **If you already have a Northflank database, you cannot use this wizard.**
-[Create a new Northflank Nightscout site](/vendors/northflank/new_user.md#step-3-deploy-nightscout-in-northflank) with only `MONGODB_URI` and `API_SECRET` then [manually copy your Heroku variables](/vendors/northflank/new_usermd/#copy-all-variables-from-heroku).
+[Create a new Northflank Nightscout site](/vendors/northflank/new_user.md#step-3-deploy-nightscout-in-northflank) with only `MONGODB_URI` and `API_SECRET` then [manually copy your Heroku variables](/vendors/northflank/new_user.md#copy-all-variables-from-heroku).
 ```
 
 a) Go to your `Account` `Dashboard` - `Settings` and scroll down to `Import`.  

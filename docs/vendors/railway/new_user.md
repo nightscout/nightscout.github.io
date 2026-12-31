@@ -70,6 +70,7 @@ Continue with Step 2.
 :::
 
 :::{tab-item} I don't have a GitHub Account
+
 ::{admonition} Railway.app new security requirement
 :class: warning
 You cannot connect Railway to GitHub if you just created your account.</br>
