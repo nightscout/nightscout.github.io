@@ -43,8 +43,12 @@ html_theme_options = {
 }
 
 html_static_path = ['_static']
+html_extra_path = ['_extra']
 html_logo =  'we are not waiting vertical.png'
 html_favicon = 'NS-logo.png'
 html_css_files = [
     'css/custom.css',
+]
+html_js_files = [
+    'js/pwa.js',
 ]

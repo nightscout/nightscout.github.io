@@ -12,3 +12,6 @@ gh-pages
 _build/
 build/
 .vscode/
+test-results/
+playwright-report/
+playwright/.cache/

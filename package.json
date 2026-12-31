@@ -1,0 +1,10 @@
+{
+  "name": "nightscout-docs-tests",
+  "private": true,
+  "scripts": {
+    "test:pwa": "playwright test tests/pwa.spec.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.1"
+  }
+}
