@@ -1,0 +1,28 @@
+name: Live site
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-site
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check the live documentation
+        run: |
+          set -euo pipefail
+          base="https://nightscout.github.io"
+          for path in "" "nightscout/" "troubleshoot/" "uploader/"; do
+            code=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 20 "${base}/${path}")
+            echo "/${path} -> ${code}"
+            [ "${code}" = "200" ]
+          done
