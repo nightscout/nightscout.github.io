@@ -17,7 +17,7 @@ extensions = [
    "myst_parser",
    "sphinx_design",
    "sphinx_rtd_theme",
-#   "sphinx-copybutton",
+   "sphinx_copybutton",
    "notfound.extension",
 ]
 
@@ -48,3 +48,4 @@ html_favicon = 'NS-logo.png'
 html_css_files = [
     'css/custom.css',
 ]
+
