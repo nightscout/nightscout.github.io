@@ -16,7 +16,7 @@ The developer discussion of Nightscout happens on our Discord channel at https:/
 
 ### Previewing Changes
 
-Sphinx requires [Python 3.8+](https://www.sphinx-doc.org/en/master/usage/installation.html).
+Sphinx requires [Python 3.11+](https://www.sphinx-doc.org/en/master/usage/installation.html). The project builds with Python 3.13 in CI.
 
 * Install python modules
 
@@ -29,13 +29,13 @@ $ pip install -r requirements.txt
 
 ```bash
 $ cd <nightscout docs location>
-$ sphinx-build -M dirhtml docs _build
+$ sphinx-build -b dirhtml -W --keep-going docs _build
 ```
 
 * Start a local http server to view the documentation
 
 ```bash
-$ cd <nightscout docs location>/_build/dirhtml
+$ cd <nightscout docs location>/_build
 $ python -m http.server
 ```
 
@@ -46,6 +46,22 @@ $ python -m http.server
 * Optionally, you can share the preview with others by building them in your repository with GitHub pages. You need to enable GitHub pages in your repository fork. The workflow in `.github/workflows/documentation.yaml` will automatically create and deploy your pages. 
 
 <img src="docs/vendors/github/img/GHPages.png" width="400px" />
+
+### Checks
+
+The pull request workflow runs the strict Sphinx build, dependency audit, internal link/anchor check, workflow lint and the offline-docs test. Run the same checks locally:
+
+```bash
+$ pip install -r requirements.txt
+$ pip install pip-audit
+$ pip-audit -r requirements.txt
+$ sphinx-build -b dirhtml -W --keep-going docs _build
+$ npm ci
+$ npx playwright install chromium
+$ npm run test:pwa
+```
+
+The offline test builds a local site, loads it, cuts the network and reloads. The docs remain available from the service worker cache. See `.github/workflows/verify.yml` and `.github/workflows/offline-docs.yml` for the exact CI steps.
 
 ## Conventions
 
