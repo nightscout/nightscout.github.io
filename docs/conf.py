@@ -17,7 +17,7 @@ extensions = [
    "myst_parser",
    "sphinx_design",
    "sphinx_rtd_theme",
-#   "sphinx-copybutton",
+   "sphinx_copybutton",
    "notfound.extension",
 ]
 
