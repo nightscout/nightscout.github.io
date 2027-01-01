@@ -1,10 +1,10 @@
 # Remote notifications
 
-While Loop app currently sends notifications locally on Loop user's iPhone, parents and caregivers likely want those messages on their phones, too.  We can achieve this functionality through a combination of Nightscout, IFTTT, Google, and Pushover.
+Many diabetes apps send notifications only on the phone that is receiving data from the sensor or pump. Parents, caregivers, and others who follow a person's diabetes data may want those messages on their own phones. Nightscout can forward its alarms and notifications through a combination of IFTTT, Google Sheets, and Pushover.
 
-Traditionally, most people may already know of Pushover alerts through their NS site.  The old Loop docs had set up for how to add your `PUSHOVER_ANNOUNCEMENT_KEY` , `PUSHOVER_API_TOKEN`, and `PUSHOVER_USER_KEY` in your Heroku settings to get notifications on the non-looping phones of parents and caregivers.  The drawback for that method is that you could not necessarily fine-tune the alerts (maybe you wanted battery alarms on your NS website, but not get pushovers for them...a bit hard to separate out the environments that way) and Pushover had a demanding acknowledgment requirement.  If you failed to acknowledge an alert, you may end up getting alarm fatigue fairly quickly as the alarm repeated itself.
+Pushover can also be configured directly in Nightscout. That older method uses the `PUSHOVER_ANNOUNCEMENT_KEY`, `PUSHOVER_API_TOKEN`, and `PUSHOVER_USER_KEY` settings to send notifications to phones that do not run the uploading app. It does not give much control over which alerts go to which people, and Pushover's acknowledgement requirement can repeat an unacknowledged alert. That repetition may quickly cause alarm fatigue.
 
-Using Pushover <i>**THROUGH**</i> IFTTT however, we can improve the possible notifications and who receives which ones.  For example, a teenage Looper may want notifications when his/her pump site needs changing and when his/her Dexcom is about to expire in the next day.  S/he already gets local notifications on his/her phone via Loop for low reservoir volumes, low pump battery, and Loop failures.  Dexcom app provides high/low BG notifications locally, too.  If s/he were to get those same alarms via Pushover, s/he would inevitably get alarm fatigue.  A remotely-monitoring parent may want additional information, like a pushover alert when the school nurse boluses for lunch, as well as Loop failures, low iPhone battery level for the child, low pump battery, and other such information that might be useful.  Perhaps there's also an emergency contact person that you only want to get high/low BG alerts...you can set that up as well quite easily.
+Using Pushover <i>**THROUGH**</i> IFTTT, as described on this page, allows more control over which events are sent and who receives them. For example, a person may want notifications when a pump site needs changing or a sensor is about to expire. They may already get local notifications for low reservoir volume, low pump battery, or uploader failures, so forwarding those same alarms through Pushover could add noise. A remotely monitoring parent may instead want events such as a school-day bolus, a low uploader battery, or a missed reading. Different Pushover devices can receive only the events chosen for them, including an emergency contact who receives only high or low BG alerts.
 
 The basic concept is that NS puts out an event that triggers the IFTTT service called Webhooks (old name was "Maker Webhooks" hence you may see references to "maker" in NS docs).  Actually, there are several types of events that NS has programmed in all ready to use in IFTTT.
 
@@ -204,7 +204,7 @@ If you choose option 1, here's a partial list of some of the filenames you could
     * Warning Uploader Battery is Low
     * Temporary Override
     
-    Depending on your alert levels you specified in NS, some of the hours in the titles may vary to match your settings
+    The names above are examples. The exact names depend on the uploading app and on the Nightscout alarms you enable. Depending on the alert levels you specified in NS, some of the hours in the titles may vary to match your settings.
 
 * Click on the blue "+that" text
 
@@ -249,7 +249,7 @@ If you choose option 1, here's a partial list of some of the filenames you could
 
 ## Revisit Nightscout Alert Levels
 
-Putting all these notifications together may cause you to want to revisit the alert levels you have set in your Heroku settings.  Here's a short summary of NS for the looping-related alerts (Note: the last row, Upbat, is the Looping iPhone battery level for Loop users; or the rig's battery level for OpenAPS users.)  If you'd like some of these alarms for your site and don't currently have them activated (they are all off by default unless specifically turned on), the lines you'd need to add are in the last column.  If you like the default values of the WARN and/or URGENT, you don't have to add those extra lines...just the line to enable the alerts will be sufficient.
+Putting all these notifications together may cause you to want to revisit the alert levels you have set in your Nightscout settings.  The table below lists the alarm channels that Nightscout supports for looping systems.  (Note: Upbat is the uploading iPhone battery level for Loop users, or the rig's battery level for OpenAPS users.)  If you'd like some of these alarms for your site and don't currently have them activated (they are all off by default unless specifically turned on), the lines you'd need to add are in the last column.  If you like the default values of the WARN and/or URGENT, you don't have to add those extra lines...just the line to enable the alerts will be sufficient.
 
 <table>
 <thead>
@@ -345,5 +345,5 @@ Putting all these notifications together may cause you to want to revisit the al
 <img src="/nightscout/img/webhooks22.png" width="550">
 
 
-* The 1st applet can only create up to 2000 active rows in a given spreadsheet.  After that, the applet will automatically create a new spreadsheet.  For most alarms, it may take quite some time to reach 2000 rows of info.  For other alerts, such as temp basals being set, that may fill up rather fast for the average looper.  You can either clean out the data rows periodically to make room, or update your filename in the 2nd applet periodically when a new spreadsheet is made.
+* The 1st applet can only create up to 2000 active rows in a given spreadsheet.  After that, the applet will automatically create a new spreadsheet.  For most alarms, it may take quite some time to reach 2000 rows of info.  For other alerts, such as temp basals being set, that may fill up rather fast for someone who uploads temp basals often.  You can either clean out the data rows periodically to make room, or update your filename in the 2nd applet periodically when a new spreadsheet is made.
 
