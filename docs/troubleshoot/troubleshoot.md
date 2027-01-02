@@ -81,7 +81,7 @@ Follow [these](/troubleshoot/github) instructions.
 
 Search your issue [there](/troubleshoot/heroku).
 
-There's nothing here, yet, can be due to billing issues.
+[There's nothing here, yet](/troubleshoot/heroku.md#heroku-nothing-here) can be due to billing issues.
 
 An [Application error](/troubleshoot/heroku.md#application-error) means Heroku crashed. Restart it and check database size.
 
