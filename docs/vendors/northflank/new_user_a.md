@@ -41,7 +41,7 @@ Open `Advanced build settings` and select `heroku/builder-classic:22`.
 e) Expand `Variables` and click `Add variable`.
 
 ```{tip}
-If you want to copy all variables from Heroku, follow [these instructions](#copy-all-variables-from-heroku) and then continue to **m)** below.
+If you want to copy all variables from Heroku, follow [these instructions](/vendors/northflank/new_user.md#copy-all-variables-from-heroku) and then continue to **m)** below.
 ```
 
 <img src="/vendors/northflank/img/Northflank12.png" width="600px" /></br>

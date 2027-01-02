@@ -411,7 +411,7 @@ Your site will redeploy, wait until redeploy completes.
 
 ```{admonition} Recommended
 :class: hint
-You should [change your Railway site name](#change-your-nightscout-site-name) now in order to make it easier to remember.
+You should [change your Railway site name](/vendors/railway/new_user.md#change-your-nightscout-site-name) now in order to make it easier to remember.
 You can also do this later, **before setting your uploaders**.
 ```
 

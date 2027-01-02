@@ -70,7 +70,7 @@ If it's crashing again, and you use the Atlas database, make sure i's not [full]
 
 If your database is not full, you might have your profiles table corrupted.
 
-- With Atlas, just [drop](/troubleshoot/atlas/#reports-slow-loading-or-timeout) them.
+- With Atlas, just [drop](/troubleshoot/atlas.md#reports-slow-loading-or-timeout) them.
 - With another accessible database, use a computer app like [Studio 3T](https://studio3t.com/) to delete the profiles table. Connect using your MONGODB_URI string.
 
 ## GitHub
@@ -81,7 +81,7 @@ Follow [these](/troubleshoot/github) instructions.
 
 Search your issue [there](/troubleshoot/heroku).
 
-[There's nothing here, yet](heroku-nothing-here) can be due to billing issues.
+There's nothing here, yet, can be due to billing issues.
 
 An [Application error](/troubleshoot/heroku.md#application-error) means Heroku crashed. Restart it and check database size.
 

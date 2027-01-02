@@ -35,7 +35,7 @@ d) Expand `Variables` and click `Add variable`.
 e) Setup your Nightscout core variables.
 
 ```{tip}
-If you want to copy all variables from Heroku, follow [these instructions](#copy-all-variables-from-heroku) and then continue to **l)** below.
+If you want to copy all variables from Heroku, follow [these instructions](/vendors/northflank/new_user.md#copy-all-variables-from-heroku) and then continue to **l)** below.
 ```
 
 `API_SECRET` will be your Nightscout site password, it needs to be at least 12 characters long and you should **NOT use spaces** if you use @ or ! symbols remember you will probably need to express them using [Percent encoding](https://en.wikipedia.org/wiki/Percent-encoding#Percent-encoding_reserved_characters) in your uploader and downloader apps. If you're not sure on how to do this, it is recommended to use only letters (uppercase + lowercase) and digits.
