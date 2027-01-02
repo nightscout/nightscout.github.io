@@ -21,6 +21,10 @@ extensions = [
    "notfound.extension",
 ]
 
+# The docs are served from the site root. sphinx-notfound-page otherwise
+# defaults to the Read the Docs prefix /en/latest/.
+notfound_urls_prefix = "/"
+
 myst_enable_extensions = [
     "colon_fence",
     "html_admonition",
