@@ -40,6 +40,7 @@ jobs:
       - name: Internal links
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2
         with:
-          args: --offline --include-fragments --root-dir _build --no-progress "_build/**/*.html"
+          args: --offline --include-fragments --index-files index.html --fallback-extensions html --root-dir _build --no-progress "_build/**/*.html"
+          lycheeVersion: v0.25.0
       - name: Lint workflows
         uses: raven-actions/actionlint@b2c081142d48083ced1b35912160cab58b91b816 # v2
