@@ -781,7 +781,7 @@ Once inside an organization, you will see its projects. You can safely delete pr
 
 <img src="/vendors/mongodb/img/Cleanup07.png" width="800px" >
 
-Deleting an empty project doesn't delete your Nightscout data.
+Deleting an empty project doesn't delete your Nightscout data. Tick the acknowledgment, click `Proceed to required actions`, tick all the acknowledgments in `Required actions` then click `Delete project forever`.
 
 <img src="/vendors/mongodb/img/Cleanup08.png" width="600px" >
 
