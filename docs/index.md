@@ -148,6 +148,12 @@ Support: **_support_** at **_ns.10be.de_** or [https://10be.de/en/contact.html](
 
 Founded in 2022 by **Andy Low** - A type 1 diabetic web developer from Scotland, UK. Nightscout Pro offers a completely 'hands-off' approach to Nightscout hosting, meaning all you need to do is subscribe via the website, and your Nightscout site will be created for you, with little to no configuration needed. Your site will be set up in a 'default' configuration, which can be modified easily from their admin panel. Nightscout Pro offers full access to all Nightscout features, and you can get **support** via [Email](mailto:support@nightscoutpro.com), [Facebook](https://www.facebook.com/nightscoutpro) or [Discord](https://discord.gg/7hYrkqVavU).
 
+### [Seravi](https://seravi.eu)
+
+[Pricing information.](https://seravi.eu/#pricing)
+
+Started in 2026 by **Itai Selzer**, who builds apps for the DIY looping community and provides hands-on Loop and Nightscout setup support to families. Seravi is a fully managed Nightscout hosting service: sign in with Google or Apple, choose your site name, and your Nightscout site is built automatically, with nothing to configure. Sites are hosted in Germany (EU), backed up automatically, monitored every hour and kept on the latest Nightscout release. You can import data from your previous Nightscout site, and Loop remote commands (APNs) can be enabled from the dashboard. A 30-day free trial is available. You can get **support** via [Email](mailto:support@seravi.eu) and find setup guides [here](https://seravi.eu/guides/).
+
 ### Other providers (non-exhaustive list)
 
 #### [Nightscout4u](https://www.nightscout4u.com)
