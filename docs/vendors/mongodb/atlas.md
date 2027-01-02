@@ -84,7 +84,7 @@ We're building a free cluster: you don't need to provide any billing information
 
 </br>
 
-d) Select `Free` (Atlas selects a paid cluster by default), untick `Preload sample dataset`, leave all other default values and click `Create Deployment`.
+d) Select `Free` (Atlas selects a paid cluster by default), make sure `Preload sample dataset` is not ticked, leave all other default values and click `Create Deployment`.
 
 ```{admonition} Free cluster only
 :class: warning
