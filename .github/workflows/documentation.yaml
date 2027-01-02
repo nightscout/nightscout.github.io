@@ -2,6 +2,9 @@ name: Docs
 on: [push, pull_request, workflow_dispatch]
 permissions:
     contents: write
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   docs:
     runs-on: ubuntu-latest
