@@ -6,6 +6,8 @@
 
 When creating a new site or migrating (usually not the first attempt), when reaching `Target Cluster`.
 
+Atlas allows only one free cluster per project: if your project already contains one, `Free` is not offered anymore in `Deploy your cluster` and you will only see paid clusters. Do not create one of these, click `I'll do this later`.
+
 <img src="/vendors/mongodb/img/TShoot17.png" width="800px" >
 
 - Click the leaf top left in your Atlas account. Look at the `Project Name` you wanted to use when creating your new cluster, it shouldn't contain a cluster yet (like the example below, I tried to create a new Nightscout site but there is already a cluster inside the project I wanted to use). You can't have two clusters in a free project. Click your `Project Name`.
@@ -13,7 +15,7 @@ When creating a new site or migrating (usually not the first attempt), when reac
 
 <img src="/vendors/mongodb/img/TShoot18.png" width="800px" >
 
-- Click on `Collections` in the cluster you selected.
+- Click on `Browse collections` in the cluster you selected.
 
 <img src="/vendors/mongodb/img/TShoot19.png" width="300px" >
 
@@ -65,7 +67,7 @@ A typical new string created with Atlas will look like this:
 
 - [Optional] After the host name and the separator `/` you'll see your Nightscout **database name**. If you migrated from mLab it will be identical to your database username (unless you modified it). If you created your Atlas cluster it will be the one you decided. In the examples above `heroku_0v50k8rf` or `myCGMiC`.
 
-- Another separator `?` and you'll see two options: `retryWrites=true&w=majority` 
+- [Optional] Another separator `?` and you'll see two options: `retryWrites=true&w=majority`. A string recently created with Atlas ends after the host name, like this: `mongodb+srv://johndoe_db_user:V3ry53cr3t@cluster0.a01bc.mongodb.net/` 
 
 </br>
 
@@ -159,11 +161,11 @@ If you see this message:
 
 <img src="/vendors/mongodb/img/TShoot44.png" width="800px" >
 
-- Verify your database is not read only, else click `Edit`
+- In `Database & Network Access`, `Database Users`, verify your database is not read only, else click `Edit`
 
 <img src="/vendors/mongodb/img/TShoot15.png" width="800px" >
 
-- Change the permissions to `Atlas Admin` and `Update User`
+- In `Built-in Role` change the permissions to `Atlas admin` and `Update User`
 
 <img src="/vendors/mongodb/img/TShoot16.png" width="800px" >
 
@@ -248,11 +250,11 @@ If you see this message:
 <img src="/vendors/mongodb/img/TShoot47.png" width="800px" >
 
 - Check you authorized all IPs to access your Atlas database:
-- Open your Atlas cluster and select your Nightscout project, then `Network access`
+- Open your Atlas Nightscout project, select `Database & Network Access` then `IP Access List`
 
 <img src="/vendors/mongodb/img/TShoot48.png" width="800px" >
 
-- If you see an IP (in red above) instead of 0.0.0.0/0 click `Edit` select `ALLOW ACCESS FROM ANYWHERE` then `Confirm`.
+- If you see an IP (in red above) instead of 0.0.0.0/0 click `Edit`, replace it with `0.0.0.0/0` then `Confirm`.
 
 <img src="/vendors/mongodb/img/TShoot49.png" width="600px" >
 
@@ -313,7 +315,7 @@ if you deployed a brand new Nightscout it should be `MONGODB_URI`
 
 `mongodb+srv://atlasusername:atlaspassword@cluster0.zzzzz.mongodb.net/dbname?retryWrites=true&w=majority`
 
-Note that your `atlasusername`, `atlaspassword` and `dbname` will be different from the example above.
+Note that your `atlasusername`, `atlaspassword` and `dbname` will be different from the example above. The database name and the options after `?` are optional.
 
 - Paste the string in the box below:
 
@@ -357,10 +359,10 @@ function Analyze()
     bErr = 1;
   }
 
-  iAS = sAtlas.search("<password>");
+  iAS = sAtlas.search(/<(db_)?password>/);
   if(iAS!=-1 && !bErr)
   { 
-    sString = "You should replace &lt;password&gt; with your actual Atlas database password in the Atlas string";
+    sString = "You should replace &lt;db_password&gt; with your actual Atlas database password in the Atlas string";
     bErr = 1;
   }
 
@@ -385,14 +387,7 @@ function Analyze()
     bErr = 1;
   }
 
-  iAS = sAtlas.search("retryWrites=true");
-  if(iAS==-1 && !bErr)
-  { 
-    sString = "Your Atlas string should end with ?retryWrites=true&w=majority";
-    bErr = 1;
-  }
-
-  var iUsr, iAt, iCol, idB, iQM;
+  var iUsr, iAt, iCol, idB, iQm;
 
   iUsr = sAtlas.search("://");
   if(iUsr==-1 && !bErr)
@@ -421,18 +416,15 @@ function Analyze()
   };
 
   iQm = sAtlas.search("\\?");
-  if(iQm==-1 && !bErr)
-  { 
-    sString = "Your Atlas string should end with ?retryWrites=true&w=majority";
-    bErr = 1;
-  };
+  if(iQm==-1) iQm = sAtlas.length;
 
-  idB = sAtlas.search("net/");
+  idB = sAtlas.search("mongodb.net");
   if(idB==-1 && !bErr)
   { 
     sString = "Your Atlas string should be in the mongodb.net domain";
     bErr = 1;
-  } else idB = idB + 4;
+  } else idB = idB + 11;
+  if(sAtlas.charAt(idB)=="/") idB = idB + 1;
 
   if(!bErr)
   {
@@ -482,15 +474,15 @@ b) Click `Connect` below your cluster name (in the example below `Cluster0`, but
 
 </br>
 
-c) Click `Connect your application`
+c) Click `Drivers and Client Libraries`
 
 <img src="/vendors/mongodb/img/TShoot09.png" width="600px" >
 
 </br>
 
-d) A new view opens, in  `(2) Add your connection string into your application code` you will find your `MONGODB_URI` or `MONGO_CONNECTION` string.
+d) A new view opens, in  `Use this connection string in your application` you will find your `MONGODB_URI` or `MONGO_CONNECTION` string.
 
-Click `Copy` then `Close`
+Click the `Copy` icon then `Done`
 
 <img src="/vendors/mongodb/img/TShoot10.png" width="600px" >
 
@@ -500,13 +492,13 @@ e) Paste it into a place where you can edit the text (i.e. a Word or a Notepad d
 
 Edit your string so that you add the database user password after the database user info. You defined them during your MongoDB Atlas database creation, when you reached [step **e)**](/vendors/mongodb/atlas/).
 
-Here’s an example of how the string is built up (`myFirstDatabase` might not show, this is normal):
+Here’s an example of how the string is built up (`myFirstDatabase` and the options after `?` might not show, this is normal):
 
-`mongodb+srv://` `nightscout` `:`**`<password>`**`@cluster0.xxxxx.mongodb.net/`**`myFirstDatabase`**`?retryWrites=true&w=majority`
+`mongodb+srv://` `nightscout` `:`**`<db_password>`**`@cluster0.xxxxx.mongodb.net/`**`myFirstDatabase`**`?retryWrites=true&w=majority`
 
 </br>
 
-f) Edit your string in order to replace `<password>` with your database password.
+f) Edit your string in order to replace `<db_password>` with your database password.
 
 g) If you don't remember your Atlas database password (which should not be your mongoDB Atlas account password) invent a new one (only letters and numbers).
 
@@ -533,7 +525,7 @@ k) If you changed your password or your Nightscout page still fails to open cont
 
 - If you changed the password in the string you will need to change it in the database too:
 
-- Click `Database Access`
+- Click `Database & Network Access` then `Database Users`
 
 <img src="/vendors/mongodb/img/TShoot11.png" width="400px" >
 
@@ -574,7 +566,7 @@ k) If you changed your password or your Nightscout page still fails to open cont
 
 ## Database full
 
-Free databases like M0 Sandbox provided by Atlas will only hold a limited amount of data (512MB) and you will eventually need to manually cleanup. You can extend the capacity to 2 and 5GB paying for an M2 or M5 Shared cluster.
+Free databases like M0 Sandbox provided by Atlas will only hold a limited amount of data (512MB) and you will eventually need to manually cleanup. You can extend the capacity to 5GB paying for a Flex cluster.
 
 **Note:** *If you consider paying for a database upgrade, also think about a [paid hosting service](/index.md#nightscout-as-a-service).*
 
@@ -659,17 +651,17 @@ If your Nightscout page doesn't open after restarting your app and you want to r
 ### Emergency cleanup
 
 - Log in [Atlas](https://account.mongodb.com/account/login)
-- Open your Nightscout database and select `Browse collections` in `Database`
+- Open your Nightscout project and select `Browse collections` in your cluster (or `Data Explorer` in the left menu)
 
 <img src="/vendors/mongodb/img/TShoot32.png" width="800px" >
 
-- Select the `devicestatus` collection and click the bin icon to delete it.  
+- Hover on the `devicestatus` collection, click `...` then `Drop collection` to delete it.  
 
 - You will lose all device status history (battery, ..) but **you won't lose neither BG, treatments nor profiles**.
 
 <img src="/vendors/mongodb/img/TShoot55.png" width="300px" >
 
-- Write `devicestatus` in the box then click `Drop`
+- Write `devicestatus` in the box then click `Drop Collection`
 
 
 <img src="/vendors/mongodb/img/TShoot56.png" width="300px" >
@@ -681,13 +673,13 @@ If your Nightscout page doesn't open after restarting your app and you want to r
 ### Atlas database size verification
 
 - Log in [Atlas](https://account.mongodb.com/account/login)
-- Open your Nightscout database and select `Collections`
+- Open your Nightscout project and select `Browse collections` in your cluster
 
 <img src="/vendors/mongodb/img/TShoot32.png" width="800px" >
 
 </br>
 
-- Click your database name (hidden left). Check the`DATABASE SIZE` is indeed close to or at the limit (512MB) then look at these three collections `Documents size`: `devicestatus`, `entries` and `treatments`.
+- Check the `Data size` of your cluster is indeed close to or at the limit (512MB). Click your database name (hidden left) then look at these three collections `Data size`: `devicestatus`, `entries` and `treatments`.
 
 <img src="/vendors/mongodb/img/TShoot36.png" width="800px" >
 
@@ -707,19 +699,19 @@ Two solutions are available:
 
 Log in to Atlas [https://account.mongodb.com/account/login](https://account.mongodb.com/account/login)
 
-Select your cluster then `COLLECTIONS`
+Select your cluster then `Browse collections`
 
 <img src="/vendors/mongodb/img/TShoot50.png" width="800px" >
 
 </br>
 
-Select the `profile` collection and click the bin icon to delete all profiles.
+Hover on the `profile` collection, click `...` then `Drop collection` to delete all profiles.
 
 <img src="/vendors/mongodb/img/TShoot51.png" width="300px" >
 
 </br>
 
-Write `profile` in the box then click `Drop`
+Write `profile` in the box then click `Drop Collection`
 
 <img src="/vendors/mongodb/img/TShoot52.png" width="400px" >
 
@@ -739,19 +731,19 @@ If it doesn't give the expected result:
 
 - Check in [Atlas](https://account.mongodb.com/account/login)
 
-- Open your Nightscout cluster and select `Collections`
+- Open your Nightscout cluster and select `Browse collections`
 
 <img src="/vendors/mongodb/img/TShoot32.png" width="800px" >
 
 </br>
 
-- In `Entries` type `{date:-1}` and click `Find`
+- Select `entries`, click `Options`, type `{date:-1}` in `Sort` and click `Find`
 
 <img src="/vendors/mongodb/img/TShoot33.png" width="800px" >
 
 </br>
 
-- Delete the entries in the future (manually) with the bin icon
+- Hover on the entries in the future and delete them (manually) with the bin icon
 
 <img src="/vendors/mongodb/img/TShoot34.png" width="500px" >
 
@@ -775,7 +767,7 @@ You can delete empty organizations (those without any project inside).
 
 <img src="/vendors/mongodb/img/Cleanup04.png" width="800px" >
 
-Select the organization, then top left the cog wheel to go in `Settings`, then scroll down to `Delete Organization`: `Delete`.
+Select the organization, then bottom left `Organization Settings`, then scroll down to `Delete Organization`. The button is only available when the organization doesn't contain any project.
 
 <img src="/vendors/mongodb/img/Cleanup06.png" width="800px" >
 
@@ -785,7 +777,7 @@ Deleting an organization without projects will not delete your data.
 
 ------
 
-Once inside an organization, you will see its projects. You can safely delete projects without clusters.
+Once inside an organization, you will see its projects. You can safely delete projects without clusters: click the bin icon at the end of the project line.
 
 <img src="/vendors/mongodb/img/Cleanup07.png" width="800px" >
 
@@ -797,7 +789,7 @@ For non-empty projects continue reading before deciding to delete them.
 
 ------
 
-You can then move to your project (select it) and check its database(s) selecting `COLLECTIONS`
+You can then move to your project (select it) and check its database(s) selecting `Browse collections`
 
 <img src="/vendors/mongodb/img/Cleanup09.png" width="800px" >
 
@@ -825,7 +817,7 @@ You can safely delete empty databases (check the size first).
 If you're not sure you're deleting the right database, just leave it.
 ```
 
-Hover on the database name and click the bin icon. Confirm deletion by copying the database name and click `Drop`.
+Hover on the database name and click the bin icon. Confirm deletion by copying the database name and click `Drop Database`.
 
 <img src="/vendors/mongodb/img/Cleanup14.png" width="700px" >
 
@@ -869,7 +861,7 @@ Log in your MongoDB account [https://cloud.mongodb.com/](https://cloud.mongodb.c
 
 1. Select your organization
 2. Select your database
-3. In the advanced options menu, select `Command line tools`
+3. In the cluster `...` menu, select `Command Line Tools`
 
 <img src="/vendors/mongodb/img/AtlasX01.png" width="800px" />
 

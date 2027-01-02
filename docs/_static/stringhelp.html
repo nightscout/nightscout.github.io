@@ -4,7 +4,7 @@
 <h1 style="font-size:2vw">Atlas new site creation connection string utility</h1>
 </br>
 Step 1: Copy your new Atlas connection string below: </br>
-It should look like mongodb+srv://yourdbuser:&lt;password&gt;@cluster.zzzzz.mongodb.net/?retryWrites=true&w=majority
+It should look like mongodb+srv://yourdbuser:&lt;db_password&gt;@cluster.zzzzz.mongodb.net/
 </br>
 <input type="text" id="myAtlas" value="" size="100">
 </br></br>
@@ -35,13 +35,14 @@ function Generate()
   if(iAS!=11) { sString = "Atlas URI should start with mongodb+srv://"; }
   else
   {
-    var iAP = sAtlas.search("<password>");
-    if(iAP==-1) { sString = "Atlas URI should contain &lt;password&gt;"; }
+    var aPwd = sAtlas.match(/<(db_)?password>/);
+    var iAP = (aPwd==null) ? -1 : aPwd.index;
+    if(iAP==-1) { sString = "Atlas URI should contain &lt;db_password&gt;"; }
     else
     {
 		bAtlas=1;
         sString = sAtlas.substring(0,iAP);
-        sFinalString = sString.concat(sPwd, sAtlas.substring(iAP+10));
+        sFinalString = sString.concat(sPwd, sAtlas.substring(iAP+aPwd[0].length));
     }
   }
   
